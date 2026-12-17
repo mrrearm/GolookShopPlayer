@@ -29,6 +29,7 @@ import {
   EQ_PRESETS,
 } from '../audio/cyberAudioEngine';
 import type { EqBand, RepeatMode, Track } from '../types/player';
+import { CyberEyes } from './CyberEyes';
 import { SpectrumCanvas } from './SpectrumCanvas';
 
 interface CyberAmpPlayerProps {
@@ -368,7 +369,7 @@ export function CyberAmpPlayer({
         setIsDragOver(false);
         void handleAddFiles(e.dataTransfer.files);
       }}
-      className={`electron-drag relative w-[640px] max-w-[calc(100vw-16px)] aspect-[2804/2244] cursor-grab active:cursor-grabbing ${
+      className={`electron-drag relative w-[min(640px,calc(100vw-16px),calc((100vh-16px)*2804/2244))] aspect-[2804/2244] cursor-grab active:cursor-grabbing ${
         glitching ? 'animate-cyber-glitch' : ''
       }`}
     >
@@ -377,7 +378,7 @@ export function CyberAmpPlayer({
         src={SKIN_SRC}
         alt="GolookShop Cyberpunk Head Player"
         draggable={false}
-        className="w-full h-full object-contain pointer-events-none select-none transition-[filter] duration-150"
+        className="w-full h-full object-fill pointer-events-none select-none transition-[filter] duration-150"
         style={{
           filter: isDragOver
             ? 'drop-shadow(0 0 22px rgba(0, 240, 255, 0.9))'
@@ -387,7 +388,10 @@ export function CyberAmpPlayer({
         }}
       />
 
-      {/* 2. ANTENNA BEACON SPARKS */}
+      {/* 2. ANIMATED GLOWING AZURE EYES (Open & Close) */}
+      <CyberEyes isPlaying={isPlaying} isExpanded={isExpanded} bassEnergy={bassEnergy} />
+
+      {/* 3. ANTENNA BEACON SPARKS */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute left-[28.8%] top-[2.1%] -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-cyan-300 blur-[3px] animate-cyber-beacon"
