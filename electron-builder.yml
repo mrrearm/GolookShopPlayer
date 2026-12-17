@@ -17,7 +17,7 @@ win:
     - target: portable
       arch:
         - x64
-  artifactName: G-AMP-CyberDeck-${version}-${arch}-${env.BUILD_TYPE || 'win'}.${ext}
+  artifactName: G-AMP-CyberDeck-Setup-${version}-${arch}.${ext}
 nsis:
   oneClick: false
   perMachine: false
@@ -26,4 +26,4 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: G-AMP CyberDeck
 portable:
-  artifactName: G-AMP-CyberDeck-Portable-${version}-x64.exe
+  artifactName: G-AMP-CyberDeck-Portable-${version}-${arch}.${ext}
