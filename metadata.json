@@ -1,0 +1,8 @@
+{
+  "name": "G-AMP CyberDeck",
+  "description": "Riproduttore musicale stile amp fluttuante per Windows in Electron con effetti cyberpunk animati, controlli dalla G frontale e build automatica GitHub Actions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: transparent;
+    color: #e6f4ff;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.is-electron,
+  body.is-electron #root {
+    background: transparent !important;
+  }
+}
+
+.font-cyber {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Electron native window dragging */
+.electron-drag {
+  -webkit-app-region: drag;
+}
+
+.electron-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Chamfered cyberpunk HUD geometry */
+.clip-cyber-hud {
+  clip-path: polygon(
+    12px 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0% calc(100% - 12px),
+    0% 12px
+  );
+}
+
+.clip-cyber-btn {
+  clip-path: polygon(
+    7px 0%,
+    100% 0%,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0% 100%,
+    0% 7px
+  );
+}
+
+/* CRT Scanlines overlay for holographic HUDs */
+.cyber-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 240, 255, 0.05) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+/* Web preview simulated transparent backdrop grid */
+.preview-studio-bg {
+  background-color: #05070c;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.08), transparent 42%),
+    radial-gradient(circle at 80% 75%, rgba(255, 42, 109, 0.07), transparent 44%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.preview-desktop-bg {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(14, 165, 233, 0.26), transparent 48%),
+    radial-gradient(circle at 82% 24%, rgba(244, 63, 94, 0.22), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.24), transparent 52%),
+    linear-gradient(135deg, #0b1220 0%, #161b2e 50%, #0d111a 100%);
+}
+
+@keyframes cyber-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cyber-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes cyber-glitch {
+  0% {
+    transform: translate(0, 0) scale(1);
+    filter: hue-rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, 1px) scale(1.02);
+    filter: drop-shadow(-4px 0 #ff2a6d) drop-shadow(4px 0 #00f0ff);
+  }
+  45% {
+    transform: translate(3px, -1px) scale(0.99);
+    filter: drop-shadow(4px 0 #ff2a6d) drop-shadow(-4px 0 #00f0ff);
+  }
+  70% {
+    transform: translate(-1px, 0) scale(1.01);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+    filter: none;
+  }
+}
+
+@keyframes cyber-panel-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cyber-wing-left {
+  0% {
+    opacity: 0;
+    transform: translateX(18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cyber-wing-right {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes cyber-pulse-beacon {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+.animate-cyber-spin {
+  animation: cyber-spin 10s linear infinite;
+}
+
+.animate-cyber-spin-fast {
+  animation: cyber-spin 1.8s linear infinite;
+}
+
+.animate-cyber-spin-idle {
+  animation: cyber-spin 7s linear infinite;
+}
+
+.animate-cyber-spin-reverse {
+  animation: cyber-spin-reverse 16s linear infinite;
+}
+
+.animate-cyber-glitch {
+  animation: cyber-glitch 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-cyber-panel {
+  animation: cyber-panel-in 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cyber-wing-left {
+  animation: cyber-wing-left 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cyber-wing-right {
+  animation: cyber-wing-right 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-cyber-beacon {
+  animation: cyber-pulse-beacon 2.2s ease-in-out infinite;
+}
+
+/* Custom sleek cyber range inputs */
+input[type='range'].cyber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].cyber-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+input[type='range'].cyber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -3.5px;
+  border-radius: 2px;
+  background: #00f0ff;
+  border: 1px solid #ffffff;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.9);
+}
+
+.cyber-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cyber-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.45);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cyber-spin,
+  .animate-cyber-spin-fast,
+  .animate-cyber-spin-idle,
+  .animate-cyber-spin-reverse,
+  .animate-cyber-glitch,
+  .animate-cyber-beacon {
+    animation: none !important;
+  }
+}
